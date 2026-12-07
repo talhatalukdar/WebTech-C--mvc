@@ -14,14 +14,19 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 	$_SESSION['holdusername'] = $username;
 
 
-	if (empty($username)) {
-		$_SESSION['globalErrMsg'] = "Please fill up the username  properly";
+	if (empty($username)) && (empty($password))  {
+		$_SESSION['globalErrMsg'] = "Please fill up the username and password  properly";
+		header("Location: LoginIndexController.php");
+	}
+	else if (empty($username)) {
+		$_SESSION['globalErrMsg'] = "Please fill up the username properly";
 		header("Location: LoginIndexController.php");
 	}
 	else if (empty($password)) {
 		$_SESSION['globalErrMsg'] = "Please fill up the password properly";
 		header("Location: LoginIndexController.php");
 	}
+	
 	else {
 		$isValidUser = creadentialsMatch($username, $password);
 		if ($isValidUser) {
